@@ -1,0 +1,14 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    level: 6
+    paths:
+        - seekvane.php
+        - src
+    bootstrapFiles:
+        - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        # The WooCommerce stubs leave out the internal HPOS query classes.
+        - '#Automattic\\WooCommerce\\Internal\\DataStores\\Orders\\OrdersTable(Search)?Query#'
