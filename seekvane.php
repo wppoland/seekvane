@@ -3,7 +3,7 @@
  * Plugin Name:       Seekvane - Order Search by SKU and Phone for WooCommerce
  * Plugin URI:        https://plogins.com/seekvane/
  * Description:       Find orders in the admin order list by product SKU, phone number in any format and exact order total.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -26,7 +26,7 @@ namespace Seekvane;
 
 defined('ABSPATH') || exit;
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 
 require_once __DIR__ . '/src/Matcher.php';
 require_once __DIR__ . '/src/Search.php';
