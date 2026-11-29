@@ -72,6 +72,12 @@ A phone search needs at least seven digits, so order numbers and small amounts d
 
 No. The Plugins screen has a "Search orders" link to the orders screen.
 
+== Screenshots ==
+
+1. The orders screen finds an order saved as "+48 600 100 200" and one saved as "600100200" when you search for 600100200.
+2. Searching a product SKU lists every order that contains that product.
+3. Searching "54,00" finds the order with exactly that total.
+
 == Changelog ==
 
 = 0.1.0 =

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Seekvane - Order Search by SKU and Phone for WooCommerce, Live Preview",
+    "author": "WPPoland"
+  },
+  "landingPage": "/wp-admin/admin.php?page=wc-orders&search-filter=all&s=600100200",
+  "preferredVersions": {
+    "php": "8.2",
+    "wp": "latest"
+  },
+  "login": true,
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "woocommerce"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php';\ndelete_transient('_wc_activation_redirect');\nupdate_option('woocommerce_onboarding_profile', array('skipped'=>true, 'completed'=>true));\nif (class_exists('WC_Product_Simple') && ! wc_get_product_id_by_sku('MUG-MATTE-01')) {\n  $p = new WC_Product_Simple(); $p->set_name('Matte Ceramic Mug'); $p->set_sku('MUG-MATTE-01'); $p->set_regular_price('14.00'); $p->set_status('publish'); $p->save();\n  foreach (array(array('Anna', 'Nowak', '+48 600 100 200', 2), array('Ewa', 'Lis', '600100200', 1), array('Tom', 'Baker', '(503) 555-0123', 3)) as $row) {\n    $o = wc_create_order(); $o->add_product($p, $row[3]);\n    $o->set_address(array('first_name' => $row[0], 'last_name' => $row[1], 'email' => strtolower($row[0]) . '@example.com', 'phone' => $row[2]), 'billing');\n    $o->calculate_totals(); $o->set_status('processing'); $o->save();\n  }\n}"
+    }
+  ]
+}
