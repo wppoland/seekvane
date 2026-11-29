@@ -173,7 +173,17 @@ final class Search
         }
         // phpcs:enable
 
-        return array_values(array_unique(array_map('absint', array_merge([], ...$found))));
+        /**
+         * Filters the order ids the term matches, before they join core's results on both order screens.
+         *
+         * @since 0.1.1
+         *
+         * @param array<int> $ids  Order ids matched by SKU, phone or exact total.
+         * @param string     $term The trimmed search term.
+         */
+        $ids = (array) apply_filters('seekvane/order_ids', array_merge([], ...$found), $term);
+
+        return array_values(array_unique(array_filter(array_map('absint', $ids))));
     }
 
     /**
