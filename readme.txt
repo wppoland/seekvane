@@ -4,7 +4,7 @@ Tags: woocommerce, orders, order search, sku, phone
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,9 @@ No. The Plugins screen has a "Search orders" link to the orders screen.
 3. Searching "54,00" finds the order with exactly that total.
 
 == Changelog ==
+
+= 0.1.2 =
+* Packaging: local session notes and agent config are excluded from the plugin zip.
 
 = 0.1.1 =
 * Developer: filter `seekvane/order_ids` (ids found for a term, and the term) so another plugin can add matches to the same search.
