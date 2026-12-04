@@ -78,6 +78,12 @@ No. The Plugins screen has a "Search orders" link to the orders screen.
 2. Searching a product SKU lists every order that contains that product.
 3. Searching "54,00" finds the order with exactly that total.
 
+== Privacy ==
+
+Seekvane stores nothing, sets no cookies and sends nothing off-site; it only adds matches to the admin order search by reading existing order data.
+
+Full details: [plogins.com/seekvane/privacy/](https://plogins.com/seekvane/privacy/)
+
 == Changelog ==
 
 = 0.1.2 =
