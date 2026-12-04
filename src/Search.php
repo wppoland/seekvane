@@ -32,6 +32,7 @@ final class Search
         add_filter('woocommerce_order_list_table_prepare_items_query_args', [self::class, 'markListSearch']);
         add_filter('woocommerce_orders_table_query_clauses', [self::class, 'hposClauses'], 10, 2);
         add_filter('plugin_action_links_' . $basename, [self::class, 'actionLinks']);
+        add_action('admin_init', [self::class, 'addPrivacyPolicyContent']);
     }
 
     /**
@@ -197,5 +198,24 @@ final class Search
         $url = OrderUtil::custom_orders_table_usage_is_enabled() ? 'admin.php?page=wc-orders' : 'edit.php?post_type=shop_order';
         array_unshift($links, sprintf('<a href="%s">%s</a>', esc_url(admin_url($url)), esc_html__('Search orders', 'seekvane')));
         return $links;
+    }
+
+    /**
+     * Adds a pointer to the plugin's privacy notice to the Privacy Policy guide.
+     */
+    public static function addPrivacyPolicyContent(): void
+    {
+        if (! function_exists('wp_add_privacy_policy_content')) {
+            return;
+        }
+
+        wp_add_privacy_policy_content(
+            'Seekvane - Order Search by SKU and Phone for WooCommerce',
+            wp_kses_post(wpautop(sprintf(
+                /* translators: %s: link to the privacy notice */
+                __('What this plugin stores and sends is described at %s.', 'seekvane'),
+                '<a href="https://plogins.com/seekvane/privacy/">plogins.com/seekvane/privacy/</a>',
+            ))),
+        );
     }
 }

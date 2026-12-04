@@ -40,10 +40,6 @@ Seekvane does not repeat these, the results are added to what WooCommerce finds 
 
 Each of the three lookups returns at most 200 orders, newest first, and runs only when the term can be one: a phone lookup only for a term of digits and phone punctuation, a total lookup only for an amount. The SKU is resolved to one product through the WooCommerce product lookup table first, so an unknown SKU costs one indexed query.
 
-= Privacy =
-
-Seekvane stores nothing, adds no settings and sends nothing anywhere. It only adds matches to a search an administrator or shop manager already runs.
-
 == Installation ==
 
 1. Upload the plugin to `/wp-content/plugins/seekvane`, or install it from Plugins, Add New.
@@ -77,6 +73,12 @@ No. The Plugins screen has a "Search orders" link to the orders screen.
 1. The orders screen finds an order saved as "+48 600 100 200" and one saved as "600100200" when you search for 600100200.
 2. Searching a product SKU lists every order that contains that product.
 3. Searching "54,00" finds the order with exactly that total.
+
+== Privacy ==
+
+Seekvane stores nothing, sets no cookies and sends nothing off-site; it only adds matches to the admin order search by reading existing order data.
+
+Full details: [plogins.com/seekvane/privacy/](https://plogins.com/seekvane/privacy/)
 
 == Changelog ==
 
