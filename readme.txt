@@ -40,6 +40,8 @@ Seekvane does not repeat these, the results are added to what WooCommerce finds 
 
 Each of the three lookups returns at most 200 orders, newest first, and runs only when the term can be one: a phone lookup only for a term of digits and phone punctuation, a total lookup only for an amount. The SKU is resolved to one product through the WooCommerce product lookup table first, so an unknown SKU costs one indexed query.
 
+Reporting a security issue: email security@wppoland.com, and under our [coordinated disclosure policy](https://plogins.com/security/) we acknowledge reports within 72 hours, assess within 5 working days, and aim to patch or withdraw a confirmed critical issue within 7 days. Security updates are provided for 5 years from the release of each major version.
+
 == Installation ==
 
 1. Upload the plugin to `/wp-content/plugins/seekvane`, or install it from Plugins, Add New.
